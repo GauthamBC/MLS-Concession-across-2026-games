@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Canada Sports Betting – MLS Concessions (Hot Dogs + Drinks)</title>
+
+  <style>
+    :root{
+      --csb-red:#ff3b3b;
+      --csb-red-dark:#e12a2a;
+      --csb-rose-50:#fff5f5;
+      --csb-rose-100:#ffe9e9;
+      --csb-ink:#141414;
+      --csb-muted:#6b6b6b;
+      --csb-line:#ffd2d2;
+      --shadow:0 10px 30px rgba(20,20,20,.08);
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      padding:20px 12px;
+      color:var(--csb-ink);
+    }
+    .wrap{width:min(980px,100%);}
+
+    /* ✅ FULL-WIDTH TOP CATEGORY TABS (square) */
+    .segmented{
+      width:100%;
+      display:flex;
+      border:1px solid var(--csb-line);
+      background:#fff;
+      box-shadow:var(--shadow);
+      margin-bottom:14px;
+    }
+    .seg-btn{
+      flex:1;
+      border:0;
+      border-right:1px solid var(--csb-line);
+      padding:14px;
+      font-weight:900;
+      cursor:pointer;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+    }
+    .seg-btn:last-child{border-right:0;}
+    .seg-btn .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:#cfcfcf;
+    }
+    .seg-btn.active{
+      background:linear-gradient(180deg,var(--csb-rose-50),#fff);
+      box-shadow:inset 0 -3px 0 var(--csb-red);
+    }
+    .seg-btn.active .dot{background:var(--csb-red);}
+
+    /* Card (square) */
+    .card{
+      border:1px solid var(--csb-line);
+      background:linear-gradient(180deg,var(--csb-rose-50),#fff 55%);
+      box-shadow:var(--shadow);
+    }
+    .card-head{
+      padding:18px;
+      border-bottom:1px solid var(--csb-line);
+      background:
+        radial-gradient(1200px 260px at 50% 0%, var(--csb-rose-100), transparent 70%),
+        linear-gradient(180deg, var(--csb-rose-50), #fff);
+    }
+    .pill{
+      border:1px solid rgba(255,59,59,.35);
+      background:#fff;
+      border-radius:999px;
+      padding:4px 10px;
+      font-weight:900;
+      font-size:12px;
+      text-transform:uppercase;
+      color:var(--csb-red-dark);
+      display:inline-block;
+      margin-right:8px;
+    }
+    h2{margin:10px 0 0;font-size:22px;line-height:1.2;}
+
+    /* ✅ Most/Cheapest toggle (square, full-ish width) */
+    .inner-controls{
+      padding:14px 18px 10px;
+      display:flex;
+      justify-content:center;
+    }
+    .toggle{
+      display:flex;
+      width:100%;
+      max-width:640px;
+      border:1px solid var(--csb-line);
+      background:#fff;
+    }
+    .toggle button{
+      flex:1;
+      border:0;
+      border-right:1px solid var(--csb-line);
+      padding:12px;
+      font-weight:900;
+      cursor:pointer;
+      background:#fff;
+      user-select:none;
+    }
+    .toggle button:last-child{border-right:0;}
+    .toggle button.active{
+      background:linear-gradient(180deg,var(--csb-rose-50),#fff);
+      box-shadow:inset 0 -3px 0 var(--csb-red);
+      color:var(--csb-red-dark);
+    }
+
+    /* List */
+    .list-wrap{padding:8px 18px 18px;}
+    .list{
+      border:1px solid var(--csb-line);
+      background:#fff;
+    }
+    .row{
+      display:grid;
+      grid-template-columns:56px 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:14px;
+      border-top:1px solid var(--csb-line);
+      background:linear-gradient(90deg,var(--csb-rose-50),#fff 40%);
+    }
+    .row:first-child{border-top:none;}
+
+    .rank{
+      width:38px;height:38px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;
+      color:var(--csb-red-dark);
+      border:1px solid rgba(255,59,59,.35);
+      background:#fff;
+    }
+    .name{font-weight:900;font-size:14px;}
+    .meta{font-size:12px;color:var(--csb-muted);margin-top:3px;}
+
+    .badge{
+      background:var(--csb-red);
+      color:#fff;
+      font-weight:900;
+      padding:8px 12px;
+      min-width:92px;
+      text-align:center;
+      letter-spacing:.01em;
+    }
+
+    .note{
+      margin-top:10px;
+      border:1px solid var(--csb-line);
+      background:var(--csb-rose-50);
+      padding:10px 12px;
+      font-size:12.5px;
+      color:var(--csb-muted);
+      line-height:1.35;
+    }
+
+    @media (max-width:520px){
+      .row{grid-template-columns:52px 1fr;}
+      .badge{grid-column:2/3; width:fit-content;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ✅ CATEGORY SWITCH (Hot dogs / Drinks) -->
+    <div class="segmented" role="tablist" aria-label="Concession category tabs">
+      <button class="seg-btn active" type="button" data-cat="hotdogs" role="tab" aria-selected="true">
+        <span class="dot"></span> Hot dogs
+      </button>
+      <button class="seg-btn" type="button" data-cat="drinks" role="tab" aria-selected="false">
+        <span class="dot"></span> Drinks
+      </button>
+    </div>
+
+    <section class="card" aria-live="polite">
+      <header class="card-head">
+        <span class="pill">Canada Sports Betting</span>
+        <span class="pill">MLS Concessions</span>
+        <h2 id="title">Hot Dog Prices: How MLS Stadiums Compare</h2>
+      </header>
+
+      <!-- ✅ Most/Cheapest toggle -->
+      <div class="inner-controls">
+        <div class="toggle" role="tablist" aria-label="Most vs cheapest toggle">
+          <button class="active" type="button" data-view="most" role="tab" aria-selected="true">Most expensive</button>
+          <button type="button" data-view="least" role="tab" aria-selected="false">Cheapest</button>
+        </div>
+      </div>
+
+      <div class="list-wrap">
+        <div class="list" id="list"></div>
+        <div class="note" id="note"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ✅ Your exact datasets
+
+    const DATA = {
+      hotdogs: {
+        title: "Hot Dog Prices: How MLS Stadiums Compare",
+        note: "Ranking is based on the cost of four hot dogs per stadium (concession pricing only).",
+        most: [
+          { name: "San Jose Earthquakes", stadium: "PayPal Park", value: 50.63 },
+          { name: "FC Cincinnati", stadium: "TQL Stadium", value: 46.41 },
+          { name: "Inter Miami CF", stadium: "Chase Stadium / Miami Freedom Park (2026 transition)", value: 45.02 },
+          { name: "St. Louis CITY SC", stadium: "Energizer Park (CITYPARK)", value: 42.19 },
+          { name: "San Diego FC", stadium: "Snapdragon Stadium", value: 40.00 }
+        ],
+        least: [
+          { name: "Atlanta United FC", stadium: "Mercedes-Benz Stadium", value: 8.44 },
+          { name: "Columbus Crew", stadium: "Lower.com Field", value: 12.66 },
+          { name: "Colorado Rapids", stadium: "Dick’s Sporting Goods Park", value: 12.66 },
+          { name: "FC Dallas", stadium: "Toyota Stadium", value: 12.66 },
+          { name: "Portland Timbers", stadium: "Providence Park", value: 16.88 }
+        ]
+      },
+
+      drinks: {
+        title: "Drink Prices: How MLS Stadiums Compare",
+        note: "Ranking is based on the combined drink bundle: two beers + two soft drinks (concession pricing only).",
+        most: [
+          { name: "Philadelphia Union", stadium: "Subaru Park", value: 44.30 },
+          { name: "Nashville SC", stadium: "GEODIS Park", value: 41.79 },
+          { name: "CF Montreal", stadium: "Stade Saputo", value: 41.13 },
+          { name: "St. Louis CITY SC", stadium: "Energizer Park (CITYPARK)", value: 40.60 },
+          { name: "DC United", stadium: "Audi Field", value: 39.03 }
+        ],
+        least: [
+          { name: "FC Dallas", stadium: "Toyota Stadium", value: 12.66 },
+          { name: "Vancouver Whitecaps", stadium: "BC Place", value: 21.10 },
+          { name: "Atlanta United FC", stadium: "Mercedes-Benz Stadium", value: 22.15 },
+          { name: "Orlando City SC", stadium: "Inter&Co Stadium", value: 25.31 },
+          { name: "Sporting Kansas City", stadium: "Children’s Mercy Park", value: 26.22 }
+        ]
+      }
+    };
+
+    // State
+    let currentCat = "hotdogs";
+    let currentView = "most";
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    function money(n){ return "$" + Number(n).toFixed(2); }
+
+    function render(){
+      const cat = DATA[currentCat];
+      $("#title").textContent = cat.title;
+      $("#note").textContent = cat.note;
+
+      const rows = cat[currentView];
+      $("#list").innerHTML = rows.map((r, i) => `
+        <div class="row">
+          <div class="rank">${i+1}</div>
+          <div>
+            <div class="name">${r.name}</div>
+            <div class="meta">${r.stadium}</div>
+          </div>
+          <div class="badge">${money(r.value)}</div>
+        </div>
+      `).join("");
+    }
+
+    // Category switch
+    $$(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$(".seg-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected","false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected","true");
+
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    // Most/Cheapest toggle
+    $$(".toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$(".toggle button").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected","false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected","true");
+
+        currentView = btn.dataset.view;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
